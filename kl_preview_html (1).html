@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KL Raamatupidamine – Finantsjuhtimine (Preview)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins',system-ui,sans-serif;color:#2F2D2C;background:#fff;font-size:15px;line-height:1.65}
+h1{font-size:34px;line-height:1.25;font-weight:700;color:#2F2D2C}
+h2{font-size:24px;line-height:1.3;font-weight:700;color:#2F2D2C}
+h3{font-size:17px;line-height:1.4;font-weight:600;color:#2F2D2C}
+p{color:#2F2D2C;line-height:1.7}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#2F2D2C;opacity:0.6;margin-bottom:14px}
+.green{color:#59D285}
+.btn-pink{display:inline-block;background:#DBACA1;color:#fff;border:none;padding:13px 26px;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none}
+.btn-dark{display:inline-block;background:#181D21;color:#fff;border:none;padding:13px 26px;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none}
+.btn-outline{display:inline-block;background:transparent;color:#2F2D2C;border:1.5px solid #2F2D2C;padding:12px 24px;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none}
+
+/* PREVIEW BANNER */
+.preview-banner{background:#59D285;color:#fff;text-align:center;padding:10px 20px;font-size:13px;font-weight:600;letter-spacing:0.5px}
+
+/* NAV */
+nav{background:#fff;border-bottom:1px solid #EDE7E0;padding:16px 40px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.logo-box{width:44px;height:44px;border:2px solid #2F2D2C;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;line-height:1.2;text-align:center;color:#2F2D2C;flex-shrink:0}
+.logo{display:flex;align-items:center;gap:10px}
+.logo span{font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;opacity:0.7}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{text-decoration:none;color:#2F2D2C;font-size:13px;font-weight:500}
+.nav-links a.active{color:#59D285;font-weight:700}
+.nav-cta{background:#181D21;color:#fff !important;padding:10px 20px;border-radius:5px;font-size:13px;font-weight:600}
+
+/* HERO */
+.hero{background:#F7F4F0;padding:90px 40px}
+.hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.1fr 0.9fr;gap:60px;align-items:center}
+.hero-img{background:#E1CFBD;border-radius:12px;height:380px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:#2F2D2C;opacity:0.5;font-size:13px}
+.avatar-circle{width:80px;height:80px;border-radius:50%;background:#DBACA1;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:#fff;opacity:1}
+.hero p{margin-top:16px;font-size:15px;opacity:0.85;max-width:520px}
+.hero p.sub{margin-top:10px;font-size:14px;opacity:0.7}
+.hero-btns{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+
+/* QUOTE */
+.quote-block{background:#E1CFBD;padding:64px 40px;text-align:center}
+.quote-text{font-size:20px;font-style:italic;color:#2F2D2C;max-width:700px;margin:0 auto;line-height:1.6}
+.quote-attr{margin-top:20px;font-size:13px;font-weight:600;color:#2F2D2C;opacity:0.7}
+
+/* SECTIONS */
+.section{padding:80px 40px}
+.section-light{background:#F7F4F0}
+.section-white{background:#fff}
+.section-beige{background:#E1CFBD}
+.sec-title{text-align:center;margin-bottom:48px}
+.sec-title h2{margin-bottom:10px}
+.sec-title p{color:#2F2D2C;opacity:0.7;font-size:15px;max-width:580px;margin:0 auto}
+.inner{max-width:1100px;margin:0 auto}
+
+/* CARDS */
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1100px;margin:0 auto}
+.cards2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:1100px;margin:0 auto}
+.card{background:#fff;border:1px solid #EDE7E0;border-radius:10px;padding:28px 24px}
+.card-light{background:#F7F4F0;border:1px solid #EDE7E0;border-radius:10px;padding:28px 24px}
+.card h3,.card-light h3{margin-bottom:10px;font-size:16px}
+.card p,.card-light p{font-size:14px;opacity:0.8;line-height:1.6}
+.tag{display:inline-block;background:#59D285;color:#fff;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:12px;letter-spacing:0.5px;text-transform:uppercase}
+
+/* TWO COL */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;max-width:1100px;margin:0 auto}
+.list-check{list-style:none;padding:0;margin-top:16px}
+.list-check li{padding:9px 0;border-bottom:1px solid #EDE7E0;font-size:14px;display:flex;gap:12px;align-items:flex-start}
+.list-check li:last-child{border-bottom:none}
+.check{color:#59D285;font-weight:700;flex-shrink:0;margin-top:1px}
+
+/* STEPS */
+.steps{max-width:800px;margin:0 auto}
+.step{display:grid;grid-template-columns:60px 1fr;gap:24px;padding:28px 0;border-bottom:1px solid #EDE7E0;align-items:start}
+.step:last-child{border-bottom:none}
+.step-num{font-size:28px;font-weight:700;color:#59D285;line-height:1}
+.step h3{margin-bottom:8px}
+.step p{font-size:14px;opacity:0.8}
+
+/* PRICING */
+.price-cards{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:900px;margin:0 auto}
+.price-card{background:#fff;border:1.5px solid #EDE7E0;border-radius:12px;padding:36px 32px}
+.price-card.featured{border-color:#2F2D2C;border-top:4px solid #2F2D2C}
+.price-label{font-size:13px;opacity:0.6;margin-top:4px}
+.price-amount{font-size:32px;font-weight:700;margin:16px 0 4px}
+.price-divider{border:none;border-top:1px solid #EDE7E0;margin:20px 0}
+.price-card p{font-size:14px;opacity:0.8;margin-bottom:16px}
+.price-list{list-style:none;padding:0;margin:0 0 28px}
+.price-list li{padding:7px 0;font-size:14px;display:flex;gap:10px;border-bottom:1px solid #EDE7E0;opacity:0.85}
+.price-list li:last-child{border-bottom:none}
+
+/* TESTIMONIALS */
+.testi-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1100px;margin:0 auto}
+.testi{background:#fff;border:1px solid #EDE7E0;border-radius:10px;padding:28px 24px}
+.testi p{font-size:14px;font-style:italic;opacity:0.85;line-height:1.65;margin-bottom:16px}
+.testi-name{font-size:13px;font-weight:600}
+.testi-co{font-size:12px;opacity:0.55;margin-top:2px}
+
+/* DISTINCTIONS */
+.dist-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:1000px;margin:0 auto}
+.dist-item{padding:24px;border-left:3px solid #59D285}
+.dist-item h3{margin-bottom:8px;font-size:15px}
+.dist-item p{font-size:13px;opacity:0.75;line-height:1.6}
+
+/* FAQ */
+.faq{max-width:760px;margin:0 auto}
+.faq-item{border-bottom:1px solid #EDE7E0}
+.faq-q{width:100%;text-align:left;background:none;border:none;padding:20px 0;font-size:15px;font-weight:600;color:#2F2D2C;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:'Poppins',system-ui,sans-serif}
+.faq-q .arrow{font-size:18px;color:#59D285;transition:transform 0.25s;flex-shrink:0}
+.faq-q.open .arrow{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.3s ease,padding 0.3s ease;font-size:14px;opacity:0.8;line-height:1.7;padding:0}
+.faq-a.visible{max-height:200px;padding-bottom:20px}
+
+/* FINAL CTA */
+.final-cta{background:#181D21;padding:90px 40px;text-align:center}
+.final-cta h2{color:#fff;margin-bottom:20px}
+.final-cta p{color:#fff;opacity:0.7;max-width:600px;margin:0 auto 36px;font-size:15px;line-height:1.7}
+
+/* FOOTER */
+footer{background:#2F2D2C;padding:28px 40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+footer span{color:#fff;font-size:13px;opacity:0.55}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .hero-inner,.two-col,.cards3,.cards2,.price-cards,.testi-cards,.dist-grid{grid-template-columns:1fr}
+  .hero-img{display:none}
+  nav .nav-links{display:none}
+  .section{padding:60px 20px}
+  .hero{padding:60px 20px}
+}
+</style>
+</head>
+<body>
+
+<div class="preview-banner">PREVIEW – KL Raamatupidamine · Finantsjuhtimise teenuseleht · Disainimockup</div>
+
+<nav>
+  <div class="logo">
+    <div class="logo-box">KL<br>RMTP</div>
+    <span>Raamatupidamine</span>
+  </div>
+  <div class="nav-links">
+    <a href="#" class="active">Finantsjuhtimine</a>
+    <a href="#">Raamatupidamine</a>
+    <a href="#">Inimesed</a>
+    <a href="#">Tagasiside</a>
+    <a href="#">Blogi</a>
+    <a href="#">Kontakt</a>
+    <a href="#" class="nav-cta">Broneeri konsultatsioon</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">KL Raamatupidamine · Finantsjuhtimine</div>
+      <h1>Finantsjuhtimine kasvavatele ettevõtetele <span class="green">ja startupidele</span></h1>
+      <p>Finantsjuhtimine on järgmine samm siis, kui raamatupidamine on korras, aga juhtimisotsuste tegemiseks jääb pildist puudu. Aitame sul näha rahavoogu, kasumlikkust, eelarvet ja KPI-sid nii, et numbritest oleks päriselt kasu ettevõtte juhtimisel.</p>
+      <p class="sub">Teenust kasutavad nii kiiresti kasvavad ettevõtted, mitme üksusega äriühingud kui ka startupid, kes peavad hoidma kontrolli burn rate'i, runway, eelarve ja investoritele vajaliku finantsinfo üle.</p>
+      <div class="hero-btns">
+        <a href="#" class="btn-pink">Broneeri tasuta kõne</a>
+        <a href="#" class="btn-outline">Alusta auditiga</a>
+      </div>
+    </div>
+    <div class="hero-img">
+      <div class="avatar-circle">KL</div>
+      <span>Kaide-Liis Luht</span>
+      <span style="font-size:11px">foto siia</span>
+    </div>
+  </div>
+</div>
+
+<!-- QUOTE -->
+<div class="quote-block">
+  <div class="quote-text">„Olen korduvalt näinud, kuidas korralik raamatupidamine üksi ei päästa ettevõtet halvast finantsjuhtimisest. Numbrid on olemas — aga keegi ei vaata neid äriotsuse pilguga."</div>
+  <div class="quote-attr">— Kaide-Liis Luht, KL Raamatupidamine</div>
+</div>
+
+<!-- MILLAL VAJADUS -->
+<div class="section section-white">
+  <div class="inner">
+    <div class="sec-title">
+      <h2>Millal tekib vajadus finantsjuhtimise järele?</h2>
+      <p>Tavaliselt siis, kui ettevõte kasvab hästi, aga midagi ei klapi.</p>
+    </div>
+    <div class="cards3">
+      <div class="card"><h3>Raha on käibe kohta liiga vähe</h3><p>Käive kasvab, aga kassas ei ole seda tunda. Rahavoog on pingeline ja iga kuu toob üllatusi.</p></div>
+      <div class="card"><h3>Aruanded on olemas, aga otsuseid on raske teha</h3><p>Numbrid jõuavad kohale, kuid ei anna juhile selget vastust, mida muuta, kuhu investeerida või millele pidurit tõmmata.</p></div>
+      <div class="card"><h3>Eelarve on tegemata või ei ela päris eluga kaasa</h3><p>Plaan on kas puudu või vananenud. Tegelik tulemus ei ole seotud eelarve ega järgmiste otsustega.</p></div>
+    </div>
+    <div class="cards2" style="margin-top:20px">
+      <div class="card"><h3>Täiskohaga finantsjuht on veel liiga suur kulu</h3><p>Ettevõte vajab juba finantsjuhtimise tasemel mõtlemist, aga täiskohaga finantsjuhi palkamine ei ole veel mõistlik samm.</p></div>
+      <div class="card"><div class="tag">Startup</div><h3>Startup kasvab kiiresti, aga runway ja burn rate vajavad jälgimist</h3><p>Kui kasv, investeering ja tiimi kulud muutuvad kiiresti, peab keegi hoidma pilgu sellel, kui kaua raha jätkub.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- KELLELE SOBIB -->
+<div class="section section-light">
+  <div class="inner">
+    <div class="sec-title"><h2>Kellele teenus sobib?</h2></div>
+    <div class="cards2">
+      <div class="card-light"><div class="tag">Startupid</div><h3>Startupid</h3><p>Finantsjuhtimine on sageli kriitiline juba enne täiskohaga finantsjuhi palkamist. Aitame luua finantsmudeli, jälgida burn rate'i ja runway'd, valmistada ette investor update'e.</p></div>
+      <div class="card-light"><h3>Kasvavad ettevõtted</h3><p>Kui käive kasvab ja juht vajab otsuste tegemiseks rohkem kui kuu lõpus valminud aruannet, aitab finantsjuhtimine tuua numbritesse selguse ja juhtimisse kindluse.</p></div>
+      <div class="card-light"><h3>Miljonikäibe lähedal olevad ettevõtted</h3><p>Kui ettevõtte maht suureneb, muutuvad rahavood, marginaalid ja kohustused keerukamaks. Vaja on partnerit, kes aitab näha tervikpilti, mitte ainult korrektseid sissekandeid.</p></div>
+      <div class="card-light"><h3>Kontsernid ja mitme üksusega ettevõtted</h3><p>Kui ettevõttel on mitu juriidilist üksust, on vaja selget ülevaadet konsolideeritud pildist, üksuste rollidest ja jagatud kulude mõjust.</p></div>
+    </div>
+    <div style="margin-top:20px"><div class="card-light"><h3>Investorite või pankadega suhtlevad ettevõtted</h3><p>Kui finantsinfo peab toetama investeeringu kaasamist, laenuläbirääkimisi või regulaarset investorraportit, peab aruandlus vastama päris küsimustele, mitte ainult vorminõuetele.</p></div></div>
+  </div>
+</div>
+
+<!-- MIDA SISALDAB -->
+<div class="section section-white">
+  <div class="two-col">
+    <div>
+      <h2>Mida finantsjuhtimine sisaldab?</h2>
+      <p style="margin-top:16px;opacity:0.8">Finantsjuhtimine tähendab, et numbrid ei jää ainult raamatupidamise tasemele, vaid muutuvad juhtimisvahendiks. Meie töö ei ole ainult vaadata, mis juba juhtus, vaid aidata sul otsustada, mida teha edasi.</p>
+    </div>
+    <div>
+      <ul class="list-check">
+        <li><span class="check">✓</span>Rahavoogude planeerimine ja jälgimine</li>
+        <li><span class="check">✓</span>Eelarve koostamine ning tegeliku tulemuse võrdlus plaaniga</li>
+        <li><span class="check">✓</span>Igakuised juhtimisaruanded koos kommentaaride ja soovitustega</li>
+        <li><span class="check">✓</span>KPI-de jälgimine ja juhtkonnale oluliste mõõdikute sõnastamine</li>
+        <li><span class="check">✓</span>Kasumlikkuse, kulustruktuuri ja riskikohtade analüüs</li>
+        <li><span class="check">✓</span>Investori-, panga- ja juhtkonnale sobiva aruandluse ettevalmistus</li>
+        <li><span class="check">✓</span>Startupide puhul burn rate'i, runway ja investeeringu kasutuse jälgimine</li>
+        <li><span class="check">✓</span>Vajadusel finantsmudeli korrastamine ja uuendamine</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- KUIDAS KOOSTÖÖ TOIMIB -->
+<div class="section section-light">
+  <div class="inner">
+    <div class="sec-title"><h2>Kuidas igakuine koostöö käib?</h2></div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div><h3>Tutvumine ja vastutuse jagamine</h3><p>Sul on üks kindel kontaktisik ehk sinu isiklik finantsjuht, kes tunneb su äri, koordineerib tööd ja on sinu peamine partner.</p></div></div>
+      <div class="step"><div class="step-num">2</div><div><h3>Esimene kuu: põhja loomine</h3><p>Vaatame läbi senised aruanded, kaardistame peamised riskikohad ja lepime kokku, milline juhtimisinfo on sinu ettevõttele kõige olulisem. Startupide puhul paneme paika burn rate'i, runway ja KPI-d.</p></div></div>
+      <div class="step"><div class="step-num">3</div><div><h3>Igakuine rutiin</h3><p>Iga kuu saad juhtimisaruande koos kommentaaridega: mis läks hästi, mis vajab tähelepanu ja mida tasub järgmisena jälgida.</p></div></div>
+      <div class="step"><div class="step-num">4</div><div><h3>Igakuine strateegiline kohtumine</h3><p>Kord kuus vaatame suuremat pilti: mis töötab, mis ei toimi ja millised finantsotsused toetavad kõige paremini sinu järgmisi eesmärke.</p></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- AUDIT -->
+<div class="section section-beige" style="text-align:center">
+  <div style="max-width:680px;margin:0 auto">
+    <h2>Miks alustada auditist?</h2>
+    <p style="margin-top:16px;font-size:15px;line-height:1.7;opacity:0.85">Kui me ei tea täpselt, millised on sinu ettevõtte suurimad finantsvalud, ei saa ka järgmine samm olla täpne. Audit aitab kiiresti välja tuua kitsaskohad, prioriteedid ja kiiremad võidud. Mõnikord saab juba auditi käigus lahendatud küsimus, mille tõttu ei ole vaja kohe igakuist teenust alustada.</p>
+    <div style="display:flex;gap:12px;justify-content:center;margin-top:32px;flex-wrap:wrap">
+      <a href="#" class="btn-dark">Broneeri audit</a>
+      <a href="#" class="btn-outline">Võta ühendust</a>
+    </div>
+  </div>
+</div>
+
+<!-- PAKETID -->
+<div class="section section-white">
+  <div class="inner">
+    <div class="sec-title"><h2>Paketid ja hinnad</h2><p>Hind järgib sinu ettevõtte vajadusi — alustame auditist, jätkame vastavalt.</p></div>
+    <div class="price-cards">
+      <div class="price-card">
+        <div style="font-size:12px;font-weight:600;color:#59D285;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">Ühekordne</div>
+        <h3 style="font-size:20px">Finantsjuhtimise audit</h3>
+        <div class="price-amount">499 €</div>
+        <div class="price-label">ühekordne · km-ta</div>
+        <hr class="price-divider">
+        <p>Ühe kuu jooksul vaatame sinu ettevõtte finantsolukorra läbi ja toome välja kolm kõige olulisemat murekohta koos selgete soovitustega.</p>
+        <ul class="price-list">
+          <li><span class="check">✓</span>Rahavoo ja likviidsuse analüüs</li>
+          <li><span class="check">✓</span>Kasumiaruande ja bilansi kriitikavaade</li>
+          <li><span class="check">✓</span>3 peamist tähelepanekut kirjalikult</li>
+          <li><span class="check">✓</span>Tegevussoovitused</li>
+          <li><span class="check">✓</span>Kohtumine tulemuste läbivaatamiseks</li>
+        </ul>
+        <a href="#" class="btn-outline" style="width:100%;text-align:center;display:block">Broneeri audit</a>
+      </div>
+      <div class="price-card featured">
+        <div style="font-size:12px;font-weight:600;color:#59D285;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">Igakuine koostöö</div>
+        <h3 style="font-size:20px">Väline finantsjuht</h3>
+        <div class="price-amount">alates 1 000 €</div>
+        <div class="price-label">kuus · km-ta</div>
+        <hr class="price-divider">
+        <p>Sinu isiklik finantsjuht koordineerib tööd ja on peamine kontaktisik, kuid teenuse taga töötab kogu KL meeskond.</p>
+        <ul class="price-list">
+          <li><span class="check">✓</span>Igakuine juhtimisaruanne koos kommentaaridega</li>
+          <li><span class="check">✓</span>Rahavoogude planeerimine ja jälgimine</li>
+          <li><span class="check">✓</span>Eelarve ning plaani-vs-tegeliku võrdlus</li>
+          <li><span class="check">✓</span>KPI-de jälgimine</li>
+          <li><span class="check">✓</span>Investoriaruandlus ja auditi ettevalmistus</li>
+          <li><span class="check">✓</span>Igakuine strateegiline kohtumine</li>
+          <li><span class="check">✓</span>Jooksev nõustamine e-kirja teel</li>
+        </ul>
+        <a href="#" class="btn-dark" style="width:100%;text-align:center;display:block">Küsi pakkumist</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<div class="section section-light">
+  <div class="inner">
+    <div class="sec-title"><h2>Kliendid ütlevad</h2></div>
+    <div class="testi-cards">
+      <div class="testi"><p>„Kõige kasulikum on, et me ei pea ise tegelema nüansirohke raamatupidamisega. Meil on vaja saada vastuseid küsimustele ja saame kiiresti nõu."</p><div class="testi-name">Viktor Tund</div><div class="testi-co">Renoproff OÜ</div></div>
+      <div class="testi"><p>„Infovahetuses oli Kaide-Liis minust alati mitu sammu eespool ja oskas alati sujuvalt tuua tähelepanu tagasi kõige olulisemale."</p><div class="testi-name">Kaido Kubri</div><div class="testi-co">Eludisainer OÜ</div></div>
+      <div class="testi"><p>„Vastused küsimustele saame alati väga kiirelt ning kõik töö on tehtud ootustele vastavalt."</p><div class="testi-name">Oscar Hoole</div><div class="testi-co">Hoole Group OÜ</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MIS ERISTAB -->
+<div class="section section-white">
+  <div class="inner">
+    <div class="sec-title"><h2>Mis eristab meid teistest?</h2></div>
+    <div class="dist-grid">
+      <div class="dist-item"><h3>Meeskond sinu taga, isiklik finantsjuht sinu kõrval</h3><p>Sa ei osta ühe inimese aega, vaid saad partneri, kelle taga on terve meeskond ning üks kindel kontakt, kes sinu äri tunneb.</p></div>
+      <div class="dist-item"><h3>Raamatupidamine ja finantsjuhtimine ühes kohas</h3><p>Kui andmed ja juhtimisvaade töötavad koos, liigub info kiiremini ning otsustamiseks vajalik pilt tekib väiksema hõõrdumisega.</p></div>
+      <div class="dist-item"><h3>Igakuine strateegiline kohtumine kuulub töö sisse</h3><p>Kohtumine ei ole lisateenus, vaid finantsjuhtimise loomulik osa. Just seal sünnivad otsused, mitte ainult raportid.</p></div>
+      <div class="dist-item"><h3>Töötame sinu olemasoleva tarkvaraga</h3><p>Me ei nõua süsteemi vahetamist. Kohandume sinu olemasoleva töökorraldusega.</p></div>
+      <div class="dist-item"><h3>Startupide loogika on meile tuttav</h3><p>Me mõistame, et startupi finantsjuhtimine on teistsugune: oluline on burn rate, runway, investeeringu kasutus ja kasvutempo.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="section section-light">
+  <div class="inner">
+    <div class="sec-title"><h2>Korduvad küsimused</h2></div>
+    <div class="faq">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Millal on õige aeg finantsjuhtimist kaaluda?<span class="arrow">▾</span></button>
+        <div class="faq-a">Siis, kui numbrid on olemas, aga neist ei piisa enam juhtimisotsuste tegemiseks. Tavaliselt tekib see vajadus kasvu, keerukama rahavoo, investorisuhtluse või juhtimisaruandluse vajaduse korral.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Mis vahe on raamatupidamisel ja finantsjuhtimisel?<span class="arrow">▾</span></button>
+        <div class="faq-a">Raamatupidamine tagab, et numbrid on korrektsed ja aruandlus vastab nõuetele. Finantsjuhtimine kasutab neid numbreid selleks, et aidata juhil teha paremaid otsuseid, planeerida ette ja juhtida ettevõtet targemalt.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Kas pean raamatupidamise ka teile üle andma?<span class="arrow">▾</span></button>
+        <div class="faq-a">Ei pea. Finantsjuhtimist saame pakkuda ka siis, kui igapäevane raamatupidamine on kellegi teise käes. Vajadusel töötame koos olemasoleva raamatupidaja või sisemise tiimiga.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Kas teenus sobib ka startupile?<span class="arrow">▾</span></button>
+        <div class="faq-a">Jah. Startupide jaoks on finantsjuhtimine sageli eriti oluline, sest kasv, burn rate, runway ja investoritega suhtlus vajavad pidevat jälgimist. Sa ei pea ootama hetke, mil oleks vaja täiskohaga finantsjuhti.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Kas töötate meie olemasoleva tarkvaraga?<span class="arrow">▾</span></button>
+        <div class="faq-a">Jah. Kohandume sinu olemasoleva süsteemi ja töökorraldusega ega ehita koostööd üles ainult tarkvara vahetamise peale.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FINAL CTA -->
+<div class="final-cta">
+  <div style="max-width:640px;margin:0 auto">
+    <h2>Esmalt tasuta 30-minutiline kõne</h2>
+    <p>Räägime läbi, kus su ettevõte täna seisab ja kas järgmine mõistlik samm on finantsjuhtimise audit, igakuine koostöö või konkreetse probleemi lahendamine. See kõne sobib nii kasvavale ettevõttele kui startupile.</p>
+    <a href="#" class="btn-pink" style="font-size:15px;padding:16px 36px">Broneeri tasuta kõne</a>
+  </div>
+</div>
+
+<footer>
+  <span>© 2025 KL Raamatupidamine OÜ</span>
+  <span>Finantsjuhtimine · Raamatupidamine · Aastaaruanded · Palgaarvestus</span>
+</footer>
+
+<script>
+function toggleFaq(btn){
+  var a=btn.nextElementSibling;
+  var open=a.classList.contains('visible');
+  document.querySelectorAll('.faq-a').forEach(function(el){el.classList.remove('visible')});
+  document.querySelectorAll('.faq-q').forEach(function(el){el.classList.remove('open')});
+  if(!open){a.classList.add('visible');btn.classList.add('open')}
+}
+</script>
+</body>
+</html>
